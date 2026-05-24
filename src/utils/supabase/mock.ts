@@ -601,6 +601,10 @@ export const mockAuth = {
       company_name: companyName,
       brand_name: brandName,
       logo_url: `https://images.unsplash.com/photo-${["1612817288484-6f916006741a", "1608248597279-f99d160bfcbc", "1556228720-195a672e8a03"][Math.floor(Math.random() * 3)]}?w=120&h=120&fit=crop&q=80`,
+      max_sponsored_doctors: 2,
+      current_pack_name: "Pack Bronze (Essentiel)",
+      billing_interval: "month",
+      subscription_expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
       created_at: new Date().toISOString()
     };
     labs.push(newLab);
