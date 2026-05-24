@@ -6,6 +6,12 @@ export async function updateSession(request: NextRequest) {
     request,
   })
 
+  // If the user is authenticated via mock auth, skip Supabase session check entirely
+  const mockCookie = request.cookies.get('epicare_mock_logged_in')
+  if (mockCookie?.value === 'true') {
+    return supabaseResponse
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 

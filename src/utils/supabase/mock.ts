@@ -554,6 +554,7 @@ export const mockAuth = {
     };
 
     localStorage.setItem("epicare_session", JSON.stringify(sessionData));
+    document.cookie = "epicare_mock_logged_in=true; path=/; max-age=86400";
     window.dispatchEvent(new Event("epicare_auth_change"));
     return sessionData;
   },
@@ -630,6 +631,7 @@ export const mockAuth = {
   signOut: async () => {
     if (typeof window === "undefined") return;
     localStorage.removeItem("epicare_session");
+    document.cookie = "epicare_mock_logged_in=; path=/; max-age=0";
     window.dispatchEvent(new Event("epicare_auth_change"));
   }
 };
